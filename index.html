@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="قاعة الإبداع التقني - مركز تعليمي متخصص في تقديم دورات تقنية المعلومات وعلوم الحاسب في الرصيفة - الزرقاء - الأردن">
+    <meta name="keywords" content="قاعة الإبداع التقني, دورات تقنية, برمجة, أمن سيبراني, ذكاء اصطناعي, الرصيفة, الزرقاء, الأردن">
+    <title>قاعة الإبداع التقني | تعلّم • ابتكر • طوّر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring-2"></div>
+            <img src="image/LOGO.jpg" alt="شعار قاعة الإبداع التقني" class="loader-logo">
+            <p class="loader-text">قاعة الإبداع التقني</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="image/LOGO.jpg" alt="شعار قاعة الإبداع التقني" class="nav-logo-img">
+                <span>قاعة الإبداع التقني</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#about" class="nav-link">من نحن</a></li>
+                <li><a href="#courses" class="nav-link">الدورات</a></li>
+                <li><a href="#trainers" class="nav-link">المدربون</a></li>
+                <li><a href="#activities" class="nav-link">الأنشطة</a></li>
+                <li><a href="#achievements" class="nav-link">الإنجازات</a></li>
+                <li><a href="#testimonials" class="nav-link">آراء الطلاب</a></li>
+                <li><a href="#contact" class="nav-link">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-btn" aria-label="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="menu-toggle" class="menu-btn" aria-label="فتح القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div id="nav-overlay" class="nav-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="image/LOGO.jpg" alt="شعار قاعة الإبداع التقني" class="hero-logo">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>التعليم التقني المتميز</span>
+            </div>
+            <h1 class="hero-title">قاعة الإبداع التقني</h1>
+            <p class="hero-motto">تعلّم • ابتكر • طوّر</p>
+            <p class="hero-desc">منصة تعليمية متخصصة في الرصيفة، نُعدّ جيلًا من الكفاءات التقنية القادرة على قيادة التحول الرقمي وبناء مستقبل التقنية</p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn btn-primary">
+                    <i class="fas fa-graduation-cap"></i>
+                    استكشف الدورات
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    تواصل معنا
+                </a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">تعرف علينا</span>
+                <h2 class="section-title">من نحن</h2>
+                <p class="section-subtitle">نسعى لبناء جيل تقني متميز يقود مستقبل التكنولوجيا</p>
+            </div>
+            <div class="about-intro scroll-animate">
+                <div class="about-intro-logo">
+                    <img src="image/LOGO.jpg" alt="شعار قاعة الإبداع التقني">
+                </div>
+                <div class="about-intro-text">
+                    <h3>قاعة الإبداع التقني</h3>
+                    <p>صرح تعليمي تقني متخصص في مدينة الرصيفة بمحافظة الزرقاء، يهدف إلى تأهيل الكوادر في مجالات تقنية المعلومات وعلوم الحاسب. نقدم بيئة تعليمية محفزة تجمع بين النظرية والتطبيق العملي، مع نخبة من المدربين المتخصصين ومناهج عصرية تتوافق مع أحدث متطلبات سوق العمل التقني.</p>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card scroll-animate glass-card">
+                    <div class="about-icon"><i class="fas fa-eye"></i></div>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون المنصة التعليمية التقنية الرائدة في المنطقة، ونُسهم في بناء مجتمع رقمي مبتكر يعتمد على الكفاءات المؤهلة</p>
+                </div>
+                <div class="about-card scroll-animate glass-card">
+                    <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>مهمتنا</h3>
+                    <p>تقديم تعليم تقني متميز ومُحدّث يعتمد على التطبيق العملي، وتمكين الطلاب من اكتساب المهارات الحقيقية التي يحتاجها سوق العمل</p>
+                </div>
+                <div class="about-card scroll-animate glass-card">
+                    <div class="about-icon"><i class="fas fa-flag-checkered"></i></div>
+                    <h3>أهدافنا</h3>
+                    <p>تأهيل كوادر تقنية متمكنة، سد الفجوة بين التعليم الأكاديمي واحتياجات السوق، وتعزيز ثقافة الابتكار وريادة الأعمال التقنية</p>
+                </div>
+                <div class="about-card scroll-animate glass-card">
+                    <div class="about-icon"><i class="fas fa-heart"></i></div>
+                    <h3>قيمنا</h3>
+                    <p>التميز في الأداء، التعلم المستمر، العمل الجماعي، النزاهة الأكاديمية، والإبداع في الحلول التقنية ومواكبة المستقبل</p>
+                </div>
+            </div>
+            <div class="about-features scroll-animate">
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>مناهج عملية ومُحدّثة</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>مدربون بخبرة مهنية</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>بيئة تعليمية محفزة</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>شهادات معتمدة</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>مشاريع تطبيقية حقيقية</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section courses">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">تعلّم مهارات جديدة</span>
+                <h2 class="section-title">الدورات التدريبية</h2>
+                <p class="section-subtitle">اختر من بين دوراتنا التقنية المتخصصة وابدأ رحلتك نحو الاحتراف</p>
+            </div>
+            <div class="courses-controls scroll-animate">
+                <div class="course-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="course-search" placeholder="ابحث عن دورة..." autocomplete="off">
+                </div>
+                <div class="course-filters" id="course-filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="programming">البرمجة</button>
+                    <button class="filter-btn" data-filter="web">تطوير الويب</button>
+                    <button class="filter-btn" data-filter="cybersecurity">الأمن السيبراني</button>
+                    <button class="filter-btn" data-filter="ai">الذكاء الاصطناعي</button>
+                    <button class="filter-btn" data-filter="databases">قواعد البيانات</button>
+                    <button class="filter-btn" data-filter="apps">التطبيقات</button>
+                    <button class="filter-btn" data-filter="networks">الشبكات</button>
+                </div>
+            </div>
+            <div class="courses-grid" id="courses-grid"></div>
+            <div class="no-results" id="no-results">
+                <i class="fas fa-search"></i>
+                <p>لم يتم العثور على دورات تطابق بحثك</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="section trainers">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">خبرة وتميّز</span>
+                <h2 class="section-title">فريق المدربين</h2>
+                <p class="section-subtitle">نخبة من المدربين المتخصصين ذوي الخبرة المهنية في المجالات التقنية</p>
+            </div>
+            <div class="trainers-grid">
+                <div class="trainer-card scroll-animate glass-card">
+                    <div class="trainer-avatar male-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>المهندس عاطف الحلو</h3>
+                        <p>خبير في البرمجة وتطوير البرمجيات، يمتلك خبرة واسعة في تدريس لغات البرمجة المتعددة وتطوير الحلول التقنية المتكاملة، ويتميز بأسلوبه العملي في توصيل المفاهيم البرمجية المعقدة ببساطة ووضوح</p>
+                    </div>
+                </div>
+                <div class="trainer-card scroll-animate glass-card">
+                    <div class="trainer-avatar female-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>المهندسة رندة القدومي</h3>
+                        <p>متخصصة في الأمن السيبراني وحماية المعلومات، مع خبرة عملية واسعة في اختبار الاختراق وتأمين الأنظمة والشبكات، وتعمل على نقل خبرتها الميدانية إلى الطلاب من خلال سيناريوهات واقعية وتطبيقات عملية</p>
+                    </div>
+                </div>
+                <div class="trainer-card scroll-animate glass-card">
+                    <div class="trainer-avatar female-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>المهندسة لينا أبو فضالة</h3>
+                        <p>خبيرة في الذكاء الاصطناعي وتعلم الآلة، مع خبرة متميزة في تطوير النماذج التنبؤية ومعالجة البيانات الضخمة، وتسعى لتمكين الطلاب من فهم وتطبيق تقنيات الذكاء الاصطناعي في حلول واقعية مبتكرة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="section activities">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">فعالياتنا</span>
+                <h2 class="section-title">الأنشطة والفعاليات</h2>
+                <p class="section-subtitle">أنشطة تقنية محفزة ومشاريع تطبيقية مبتكرة تُثري تجربة التعلم</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card scroll-animate" data-title="" data-desc="" data-date="">
+                    <img src="image/1.png" alt=" " loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                    <h3>دورة تصميم الشعار </h3>
+                    <p>ورشة تفاعلية لتعليم تصميم الشعار </p>
+                    
+                    </div>
+                </div>
+                <div class="activity-card scroll-animate" data-title="" data-desc="" data-date="">
+                    <img src="image/2.png" alt="ورشة الأمن السيبراني" loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                    <h3>ورشة الأمن السيبراني</h3>
+                    <p>ورشة تفاعلية لتعلم أساسيات حماية الأنظمة والشبكات</p>
+                        
+                    </div>
+                </div>
+                <div class="activity-card scroll-animate" data-title="" data-desc="" data-date="">
+                    <img src="image/3.png" alt="ورشة الأمن السيبراني" loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                    
+                        <h3>مسابقة البرمجة التنافسية</h3>
+                        <p>مسابقة تنافسية في حل المشكلات البرمجية بخوارزميات متقدمة</p>
+                    
+                       
+                    </div>
+                </div>
+                <div class="activity-card scroll-animate" data-title="معرض المشاريع التقنية" data-desc="معرض سنوي يعرض مشاريع الطلاب الابتكارية أمام لجنة تحكيم متخصصة" data-date="10 جمادى الأولى 1446هـ">
+                    <img src="image/4.png" alt="معرض المشاريع التقنية" loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                        <h3>معرض المشاريع التقنية</h3>
+                        <p>معرض سنوي لمشاريع الطلاب الابتكارية أمام لجنة تحكيم</p>
+                        
+                    </div>
+                </div>
+                <div class="activity-card scroll-animate" data-title="ندوة مستقبل التقنية" data-desc="ندوة علمية يجمع خبراء التقنية لمناقشة أحدث التطورات في الذكاء الاصطناعي" data-date="25 رجب 1446هـ">
+                    <img src="image/5.png" alt="ندوة مستقبل التقنية" loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                        <h3>ندوة مستقبل التقنية</h3>
+                        <p>ندوة علمية حول أحدث تطورات الذكاء الاصطناعي</p>
+                        
+                    </div>
+                </div>
+                <div class="activity-card scroll-animate" data-title="دورة البرمجة الصيفي" data-desc="مخيم مكثف لمدة أسبوعين يجمع بين التعلم والتطبيق في أجواء محفزة" data-date="1 شعبان 1446هـ">
+                    <img src="image/6.png" alt="مخيم البرمجة الصيفي" loading="lazy">
+                    <div class="activity-overlay"><i class="fas fa-expand"></i></div>
+                    <div class="activity-info">
+                        <h3>دورة البرمجة الصيفية </h3>
+                        <p>دورة لمدة أسبوعين يجمع بين التعلم والتطبيق</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section achievements">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">إنجازاتنا</span>
+                <h2 class="section-title">أرقام تتحدث عنّا</h2>
+                <p class="section-subtitle">إنجازات نفتخر بها في مسيرتنا التعليمية التقنية</p>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-card scroll-animate glass-card">
+                    <div class="achievement-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="achievement-number" data-target="80">0</div>
+                    <div class="achievement-label">طالب متخرّج</div>
+                </div>
+                <div class="achievement-card scroll-animate glass-card">
+                    <div class="achievement-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="achievement-number" data-target="16">0</div>
+                    <div class="achievement-label">دورة مكتملة</div>
+                </div>
+                <div class="achievement-card scroll-animate glass-card">
+                    <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="achievement-number" data-target="4">0</div>
+                    <div class="achievement-label">مسابقة ومشاركة</div>
+                </div>
+                <div class="achievement-card scroll-animate glass-card">
+                    <div class="achievement-icon"><i class="fas fa-award"></i></div>
+                    <div class="achievement-number" data-target="65">0</div>
+                    <div class="achievement-label">شهادة صادرة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">آراء طلابنا</span>
+                <h2 class="section-title">ماذا يقول طلابنا</h2>
+                <p class="section-subtitle">تجارب حقيقية من طلاب استفادوا من برامجنا التعليمية</p>
+            </div>
+            <div class="testimonials-slider scroll-animate">
+                <div class="testimonials-track" id="testimonials-track">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">تجربة استثنائية في قاعة الإبداع التقني! تعلمت أساسيات البرمجة بلغة بايثون من الصفر وأصبحت قادرًا على كتابة برامجي الخاصة. المهندس عاطف متميز في شرح المفاهيم.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">أ</div>
+                            <div><h4>أحمد المصري</h4><span>مسار البرمجة</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">الأمن السيبراني كان حلمي وقاعة الإبداع التقني جعلته حقيقة. المهندسة رندة تقدم المنهج بأسلوب عملي ومتقدم والبيئة التعليمية محفزة للإبداع والابتكار.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ن</div>
+                            <div><h4>نورة الخالدي</h4><span>مسار الأمن السيبراني</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">دورة تصميم واجهات المستخدم كانت شاملة ومفيدة جدًا. تعلمت أحدث أساليب التصميم وحصلت على فرصة عمل كمصمم واجهات بعد إتمام الدورة بشهرين فقط.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ف</div>
+                            <div><h4>فهد العمري</h4><span>مسار تطوير الويب</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">أفضل مركز تعليمي تقني في المنطقة! المهندسة لينا تشرح الذكاء الاصطناعي بأسلوب مبسط وعملي والأنشطة الإضافية تضيف قيمة كبيرة للتجربة التعليمية.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ر</div>
+                            <div><h4>ريم الحسن</h4><span>مسار الذكاء الاصطناعي</span></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">دورة تطبيقات الحاسوب أعطتني أساسًا قويًا في استخدام البرامج بكفاءة، ودورة الشبكات مكّنتني من فهم البنية التحتية للاتصالات. تجربة مميزة!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ع</div>
+                            <div><h4>عبدالله الشمالي</h4><span>مسار التطبيقات والشبكات</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonials-controls">
+                    <button class="testimonial-btn" id="prev-btn" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+                    <div class="testimonials-dots" id="testimonials-dots"></div>
+                    <button class="testimonial-btn" id="next-btn" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-badge">نسعد بتواصلكم</span>
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-subtitle">لا تتردد في التواصل معنا لأي استفسار أو تسجيل</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form-wrapper scroll-animate">
+                    <form id="contact-form" class="contact-form glass-card">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الجوال</label>
+                                <input type="tel" id="phone" name="phone" placeholder="07xxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>اختر الموضوع</option>
+                                <option value="inquiry">استفسار عام</option>
+                                <option value="register">تسجيل في دورة</option>
+                                <option value="partnership">شراكة وتعاون</option>
+                                <option value="complaint">شكوى أو اقتراح</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الرسالة
+                        </button>
+                        <div id="form-success" class="form-success">
+                            <i class="fas fa-check-circle"></i>
+                            <p>تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا</p>
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-info scroll-animate">
+                    <div class="contact-info-card glass-card">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                            <div><h4>الهاتف</h4><p dir="ltr">+962 5 123 4567</p></div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                            <div><h4>البريد الإلكتروني</h4><p>info@techcreativity.jo</p></div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div><h4>العنوان</h4><p>الرصيفة - محافظة الزرقاء<br>المملكة الأردنية الهاشمية</p></div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div><h4>واتساب</h4><p dir="ltr">+962 7 9876 5432</p></div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/962798765432" target="_blank" rel="noopener" class="whatsapp-cta">
+                        <i class="fab fa-whatsapp"></i>
+                        تواصل عبر واتساب
+                    </a>
+                    <div class="map-wrapper">
+                        <h4 class="map-title"><i class="fas fa-map-marker-alt"></i> موقعنا على الخريطة</h4>
+                        <div class="map-placeholder">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.2!2d35.9983!3d31.9886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca1bc9b69e1ab%3A0x5a4e5f6b3c2d1e0!2sRusseifa!5e0!3m2!1sar!2sjo!4v1700000000000" width="100%" height="220" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع قاعة الإبداع التقني - الرصيفة"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#hero" class="footer-logo">
+                        <img src="https://z-cdn-media.chatglm.cn/files/cfad6d35-9d9a-4c14-915f-dfaed5fa306e.jpg?auth_key=1880609625-27169ceaf3d549e9b06c74dee17713b4-0-ccc3908af7f0cf740218e4a17934f291" alt="شعار قاعة الإبداع التقني" class="footer-logo-img">
+                        <span>قاعة الإبداع التقني</span>
+                    </a>
+                    <p>مركز تعليمي تقني متخصص في الرصيفة، نُعدّ كوادر مؤهلة في مجالات تقنية المعلومات وعلوم الحاسب</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#courses">الدورات</a></li>
+                        <li><a href="#trainers">المدربون</a></li>
+                        <li><a href="#activities">الأنشطة</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>الدورات التدريبية</h4>
+                    <ul>
+                        <li><a href="#courses">أساسيات البرمجة بلغة بايثون</a></li>
+                        <li><a href="#courses">تصميم واجهات المستخدم</a></li>
+                        <li><a href="#courses">الأمن السيبراني</a></li>
+                        <li><a href="#courses">الاختراق الأخلاقي</a></li>
+                        <li><a href="#courses">الذكاء الاصطناعي</a></li>
+                        <li><a href="#courses">قواعد البيانات SQL</a></li>
+                        <li><a href="#courses">تطبيقات الحاسوب</a></li>
+                        <li><a href="#courses">الشبكات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <span dir="ltr">+962 5 123 4567</span></li>
+                        <li><i class="fas fa-envelope"></i> info@techcreativity.jo</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرصيفة - الزرقاء - الأردن</li>
+                        <li><i class="fas fa-clock"></i> الأحد - الخميس: 4 م - 9 ص</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; <span id="current-year"></span> قاعة الإبداع التقني</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+                <span id="lightbox-date"></span>
+            </div>
+        </div>
+    </div>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/962798765432" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="العودة للأعلى">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    <!-- ================= أكواد الأدمن الجديدة ================= -->
+    <button id="admin-login-btn" class="admin-float-btn" aria-label="دخول الأدمن">
+        <i class="fas fa-user-shield"></i>
+    </button>
+
+    <div id="admin-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <button id="admin-modal-close" class="admin-modal-close"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-lock"></i> دخول الأدمن</h3>
+            <input type="password" id="admin-password-input" placeholder="أدخل كلمة السر">
+            <button id="admin-submit-btn" class="btn btn-primary btn-full">دخول</button>
+            <p id="admin-error" class="admin-error">كلمة السر غير صحيحة!</p>
+        </div>
+    </div>
+
+    <div id="admin-toolbar" class="admin-toolbar">
+        <span><i class="fas fa-edit"></i> وضع التعديل</span>
+        <button id="admin-save-btn" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التعديلات</button>
+        <button id="admin-logout-btn" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>
+    <!-- ====================================================== -->
+
+    <script src="script.js"></script>
+    
+      <!-- كود الجافاسكريبت الخاص بزر الأدمن -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const adminModal = document.getElementById('admin-modal');
+        const adminModalClose = document.getElementById('admin-modal-close');
+        const adminPasswordInput = document.getElementById('admin-password-input');
+        const adminSubmitBtn = document.getElementById('admin-submit-btn');
+        const adminError = document.getElementById('admin-error');
+
+        if(adminLoginBtn) {
+            adminLoginBtn.addEventListener('click', function() {
+                adminModal.classList.add('active');
+                adminPasswordInput.value = '';
+                adminError.style.display = 'none';
+            });
+
+            if(adminModalClose) adminModalClose.addEventListener('click', function() { adminModal.classList.remove('active'); });
+
+            if(adminSubmitBtn) {
+                adminSubmitBtn.addEventListener('click', function() {
+                    // إذا كانت كلمة السر صحيحة، انتقل فوراً لصفحة الأدمن
+                    if (adminPasswordInput.value === 'admin123') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        adminError.style.display = 'block';
+                    }
+                });
+            }
+        }
+    });
+    </script>
+</body>
+</html>

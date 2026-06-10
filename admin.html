@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | قاعة الإبداع التقني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #1a1a2e; 
+            --primary-light: #16213e; 
+            --secondary: #0F2D52;
+            --gold: #D4AF37; 
+            --bg: #f4f7f6; 
+            --card-bg: rgba(255, 255, 255, 0.85); 
+            --text: #333; 
+            --text-light: #666; 
+            --border: rgba(255, 255, 255, 0.3); 
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background: var(--bg); color: var(--text); }
+
+        /* Header with Main Site Gradient */
+        .admin-header { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light)); 
+            color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky; top: 0; z-index: 50;
+        }
+        .admin-header h2 { font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .admin-header h2 i { color: var(--secondary); }
+        .header-btns { display: flex; gap: 10px; }
+        .btn-header { 
+            padding: 8px 20px; border-radius: 20px; cursor: pointer; font-family: inherit; 
+            text-decoration: none; color: white; border: 1px solid rgba(255,255,255,0.2); 
+            font-weight: 700; transition: 0.3s; background: rgba(255,255,255,0.1);
+        }
+        .btn-header:hover { background: rgba(255,255,255,0.2); }
+        .btn-logout { background: var(--secondary); border-color: var(--secondary); }
+        .btn-logout:hover { background: #0F2D52; }
+
+        .admin-container { padding: 30px; max-width: 1200px; margin: auto; }
+
+        /* Tabs with Main Site Colors */
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; border-bottom: 3px solid #e0e0e0; padding-bottom: 10px; }
+        .tab-btn { 
+            background: none; border: none; font-size: 17px; font-weight: 800; color: var(--text-light); 
+            cursor: pointer; padding: 10px 25px; border-radius: 8px 8px 0 0; font-family: inherit; transition: 0.3s;
+            border-bottom: 3px solid transparent; margin-bottom: -13px;
+        }
+        .tab-btn.active { 
+            color: var(--secondary); background: var(--card-bg); 
+            border-bottom: 3px solid var(--secondary); box-shadow: var(--shadow);
+        }
+        .tab-btn:hover:not(.active) { color: var(--primary); }
+
+        /* Glass Card Effect like Main Site */
+        .tab-content { 
+            display: none; background: var(--card-bg); padding: 25px; border-radius: 16px; 
+            box-shadow: var(--shadow); backdrop-filter: blur(10px); border: 1px solid var(--border);
+        }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Table Styling */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .data-table th, .data-table td { padding: 15px; text-align: right; border-bottom: 1px solid #f0f0f0; }
+        .data-table th { color: var(--primary); font-weight: 800; font-size: 15px; background: transparent; }
+        .data-table tr:hover { background: rgba(233, 69, 96, 0.03); }
+        .data-table img { width: 70px; height: 45px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        /* Buttons Matching Main Site */
+        .btn-add { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; 
+            border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; margin-bottom: 20px; 
+            font-family: inherit; font-weight: 800; font-size: 15px; box-shadow: 0 4px 15px rgba(26, 26, 46, 0.3); transition: 0.3s;
+        }
+        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26, 26, 46, 0.4); }
+        .btn-add i { margin-left: 5px; }
+
+        .btn-edit { 
+            background: var(--gold); color: white; border: none; padding: 6px 15px; 
+            border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.3s; box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+        }
+        .btn-edit:hover { filter: brightness(1.1); }
+        
+        .btn-del { 
+            background: var(--secondary); color: white; border: none; padding: 6px 15px; 
+            border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.3s; box-shadow: 0 2px 5px rgba(233, 69, 96, 0.3);
+        }
+        .btn-del:hover { background: #3b82f6; }
+
+        /* Modal Styling */
+        .modal-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(26, 26, 46, 0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 100; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { 
+            background: #fff; padding: 35px; border-radius: 20px; width: 90%; max-width: 500px; 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2); border-top: 5px solid var(--secondary);
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .modal-box h3 { color: var(--primary); margin-bottom: 20px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--primary); }
+        .form-group input, .form-group textarea, .form-group select { 
+            width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; 
+            font-family: inherit; font-size: 15px; transition: 0.3s; background: #fafafa;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { 
+            border-color: var(--secondary); outline: none; background: #fff; box-shadow: 0 0 0 3px (233, 69, 96, 0.1); 
+        }
+        .btn-save { 
+            background: linear-gradient(135deg, var(--secondary), #091d36); color: white; border: none; 
+            padding: 12px; border-radius: 25px; cursor: pointer; width: 100%; font-size: 17px; 
+            font-family: inherit; font-weight: 800; transition: 0.3s; box-shadow: 0 4px 15px (233, 69, 96, 0.3);
+        }
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 6px 20px (233, 69, 96, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <h2><i class="fas fa-cogs"></i> لوحة تحكم الإدمن</h2>
+        <div class="header-btns">
+            <a href="index.html" class="btn-header btn-back"><i class="fas fa-home"></i> الرئيسية</a>
+            <button class="btn-header btn-logout" onclick="window.location.href='index.html'"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('courses', this)"><i class="fas fa-graduation-cap"></i> الدورات</button>
+            <button class="tab-btn" onclick="switchTab('trainers', this)"><i class="fas fa-chalkboard-teacher"></i> المدربون</button>
+            <button class="tab-btn" onclick="switchTab('activities', this)"><i class="fas fa-calendar-alt"></i> الأنشطة</button>
+        </div>
+
+        <div id="tab-courses" class="tab-content active">
+            <button class="btn-add" onclick="showForm('course')"><i class="fas fa-plus-circle"></i> إضافة دورة جديدة</button>
+            <table class="data-table">
+                <thead><tr><th>الصورة</th><th>اسم الدورة</th><th>المستوى</th><th>إجراءات</th></tr></thead>
+                <tbody id="courses-tbody"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-trainers" class="tab-content">
+            <button class="btn-add" onclick="showForm('trainer')"><i class="fas fa-plus-circle"></i> إضافة مدرب جديد</button>
+            <table class="data-table">
+                <thead><tr><th>الاسم</th><th>الوصف</th><th>إجراءات</th></tr></thead>
+                <tbody id="trainers-tbody"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-activities" class="tab-content">
+            <button class="btn-add" onclick="showForm('activity')"><i class="fas fa-plus-circle"></i> إضافة نشاط جديد</button>
+            <table class="data-table">
+                <thead><tr><th>الصورة</th><th>عنوان النشاط</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+                <tbody id="activities-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Course Form -->
+    <div id="modal-course" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="form-course-title"><i class="fas fa-graduation-cap"></i> إضافة دورة</h3>
+            <input type="hidden" id="f-course-id">
+            <div class="form-group"><label>عنوان الدورة</label><input type="text" id="f-course-title" required></div>
+            <div class="form-group"><label>الوصف</label><textarea id="f-course-desc" rows="3" required></textarea></div>
+            <div class="form-group"><label>التصنيف (مثال: programming)</label><input type="text" id="f-course-category" required></div>
+            <div class="form-group"><label>اسم التصنيف (مثال: البرمجة)</label><input type="text" id="f-course-catLabel" required></div>
+            <div class="form-group"><label>المدة</label><input type="text" id="f-course-duration" required></div>
+            <div class="form-group"><label>المستوى</label><select id="f-course-level"><option value="مبتدئ">مبتدئ</option><option value="متوسط">متوسط</option><option value="متقدم">متقدم</option></select></div>
+            <div class="form-group"><label>رابط الصورة</label><input type="text" id="f-course-image" required></div>
+            <button class="btn-save" onclick="saveItem('course')"><i class="fas fa-save"></i> حفظ الدورة</button>
+        </div>
+    </div>
+
+    <!-- Trainer Form -->
+    <div id="modal-trainer" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="form-trainer-title"><i class="fas fa-chalkboard-teacher"></i> إضافة مدرب</h3>
+            <input type="hidden" id="f-trainer-id">
+            <div class="form-group"><label>اسم المدرب</label><input type="text" id="f-trainer-name" required></div>
+            <div class="form-group"><label>الوصف</label><textarea id="f-trainer-desc" rows="3" required></textarea></div>
+            <div class="form-group"><label>الجنس</label><select id="f-trainer-gender"><option value="male">ذكر</option><option value="female">أنثى</option></select></div>
+            <button class="btn-save" onclick="saveItem('trainer')"><i class="fas fa-save"></i> حفظ المدرب</button>
+        </div>
+    </div>
+
+    <!-- Activity Form -->
+    <div id="modal-activity" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="form-activity-title"><i class="fas fa-calendar-alt"></i> إضافة نشاط</h3>
+            <input type="hidden" id="f-activity-id">
+            <div class="form-group"><label>عنوان النشاط</label><input type="text" id="f-activity-title" required></div>
+            <div class="form-group"><label>الوصف</label><textarea id="f-activity-desc" rows="3" required></textarea></div>
+            <div class="form-group"><label>التاريخ</label><input type="text" id="f-activity-date" required></div>
+            <div class="form-group"><label>رابط الصورة</label><input type="text" id="f-activity-image" required></div>
+            <button class="btn-save" onclick="saveItem('activity')"><i class="fas fa-save"></i> حفظ النشاط</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadAllData);
+
+        function switchTab(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + type).classList.add('active');
+        }
+
+        function loadAllData() {
+            try {
+                var courses = getCourses(); var cTbody = document.getElementById('courses-tbody'); if(cTbody){ cTbody.innerHTML = ''; courses.forEach(c => { cTbody.innerHTML += '<tr><td><img src="'+c.image+'" onerror="this.src=\'image/LOGO.jpg\'"></td><td><strong>'+c.title+'</strong></td><td>'+c.level+'</td><td><button class="btn-edit" onclick="editItem(\'course\', '+c.id+')"><i class="fas fa-edit"></i> تعديل</button> <button class="btn-del" onclick="deleteItem(\'course\', '+c.id+')"><i class="fas fa-trash"></i> حذف</button></td></tr>'; }); }
+
+                var trainers = getTrainers(); var tTbody = document.getElementById('trainers-tbody'); if(tTbody){ tTbody.innerHTML = ''; trainers.forEach(t => { tTbody.innerHTML += '<tr><td><strong>'+t.name+'</strong></td><td>'+t.desc.substring(0, 80)+'...</td><td><button class="btn-edit" onclick="editItem(\'trainer\', '+t.id+')"><i class="fas fa-edit"></i> تعديل</button> <button class="btn-del" onclick="deleteItem(\'trainer\', '+t.id+')"><i class="fas fa-trash"></i> حذف</button></td></tr>'; }); }
+
+                var activities = getActivities(); var aTbody = document.getElementById('activities-tbody'); if(aTbody){ aTbody.innerHTML = ''; activities.forEach(a => { aTbody.innerHTML += '<tr><td><img src="'+a.image+'" onerror="this.src=\'image/LOGO.jpg\'"></td><td><strong>'+a.title+'</strong></td><td>'+a.date+'</td><td><button class="btn-edit" onclick="editItem(\'activity\', '+a.id+')"><i class="fas fa-edit"></i> تعديل</button> <button class="btn-del" onclick="deleteItem(\'activity\', '+a.id+')"><i class="fas fa-trash"></i> حذف</button></td></tr>'; }); }
+            } catch(e) { console.error("Error loading data:", e); }
+        }
+
+        function showForm(type) {
+            document.getElementById('modal-' + type).classList.add('active');
+            document.querySelectorAll('#modal-' + type + ' input:not([type=hidden]), #modal-' + type + ' textarea').forEach(i => i.value = '');
+            document.getElementById('f-' + type + '-id').value = '';
+            document.getElementById('form-' + type + '-title').innerHTML = '<i class="fas fa-plus-circle"></i> إضافة جديدة';
+        }
+
+        function editItem(type, id) {
+            showForm(type);
+            var item;
+            if(type === 'course') item = getCourses().find(c => c.id === id);
+            else if(type === 'trainer') item = getTrainers().find(t => t.id === id);
+            else item = getActivities().find(a => a.id === id);
+
+            if(!item) return;
+            document.getElementById('form-' + type + '-title').innerHTML = '<i class="fas fa-edit"></i> تعديل: ' + (item.title || item.name);
+
+            if(type === 'course') { document.getElementById('f-course-id').value = item.id; document.getElementById('f-course-title').value = item.title; document.getElementById('f-course-desc').value = item.desc; document.getElementById('f-course-category').value = item.category; document.getElementById('f-course-catLabel').value = item.categoryLabel; document.getElementById('f-course-duration').value = item.duration; document.getElementById('f-course-level').value = item.level; document.getElementById('f-course-image').value = item.image; }
+            else if(type === 'trainer') { document.getElementById('f-trainer-id').value = item.id; document.getElementById('f-trainer-name').value = item.name; document.getElementById('f-trainer-desc').value = item.desc; document.getElementById('f-trainer-gender').value = item.gender; }
+            else { document.getElementById('f-activity-id').value = item.id; document.getElementById('f-activity-title').value = item.title; document.getElementById('f-activity-desc').value = item.desc; document.getElementById('f-activity-date').value = item.date; document.getElementById('f-activity-image').value = item.image; }
+        }
+
+        function saveItem(type) {
+            try {
+                var id, item, arr;
+                if(type === 'course') {
+                    id = document.getElementById('f-course-id').value;
+                    var level = document.getElementById('f-course-level').value;
+                    item = { id: id ? parseInt(id) : Date.now(), title: document.getElementById('f-course-title').value, desc: document.getElementById('f-course-desc').value, category: document.getElementById('f-course-category').value, categoryLabel: document.getElementById('f-course-catLabel').value, duration: document.getElementById('f-course-duration').value, level: level, levelClass: level === 'مبتدئ' ? 'beginner' : (level === 'متوسط' ? 'intermediate' : 'advanced'), image: document.getElementById('f-course-image').value };
+                    arr = getCourses();
+                    if(id) arr = arr.map(c => c.id === parseInt(id) ? item : c); else arr.push(item);
+                    saveCoursesToDB(arr);
+                } else if(type === 'trainer') {
+                    id = document.getElementById('f-trainer-id').value;
+                    item = { id: id ? parseInt(id) : Date.now(), name: document.getElementById('f-trainer-name').value, desc: document.getElementById('f-trainer-desc').value, gender: document.getElementById('f-trainer-gender').value };
+                    arr = getTrainers();
+                    if(id) arr = arr.map(t => t.id === parseInt(id) ? item : t); else arr.push(item);
+                    saveTrainersToDB(arr);
+                } else {
+                    id = document.getElementById('f-activity-id').value;
+                    item = { id: id ? parseInt(id) : Date.now(), title: document.getElementById('f-activity-title').value, desc: document.getElementById('f-activity-desc').value, date: document.getElementById('f-activity-date').value, image: document.getElementById('f-activity-image').value };
+                    arr = getActivities();
+                    if(id) arr = arr.map(a => a.id === parseInt(id) ? item : a); else arr.push(item);
+                    saveActivitiesToDB(arr);
+                }
+                document.getElementById('modal-' + type).classList.remove('active');
+                loadAllData();
+                alert('تم الحفظ بنجاح!');
+            } catch(e) { console.error("Save Error:", e); alert("حدث خطأ أثناء الحفظ!"); }
+        }
+
+        function deleteItem(type, id) {
+            if(!confirm('هل أنت متأكد من الحذف؟')) return;
+            try {
+                if(type === 'course') saveCoursesToDB(getCourses().filter(c => c.id !== id));
+                else if(type === 'trainer') saveTrainersToDB(getTrainers().filter(t => t.id !== id));
+                else saveActivitiesToDB(getActivities().filter(a => a.id !== id));
+                loadAllData();
+            } catch(e) { console.error("Delete Error:", e); }
+        }
+    </script>
+</body>
+</html>
